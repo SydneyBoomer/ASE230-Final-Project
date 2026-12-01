@@ -107,23 +107,13 @@ function requireRole(string $requiredRole): void
 
 function setFlash(string $message): void
 {
-    /*
-     * TODO 4 — Store a one-time message in the session.
-     *
-     * Flash messages are useful because POST handlers normally redirect.
-     * The message must survive the redirect, but should appear only once.
-     */
+    //if there is an error, set a flash message for it
     $_SESSION['flash'] = $message;
 }
 
 function getFlash(): ?string
 {
-    /*
-     * TODO 5 — Read AND remove the one-time message.
-     *
-     * Returning the message without removing it would make it appear
-     * on every future page request.
-     */
+    //make sure the flash message does not appear on every page-- i.e., it gets cleared after its done
     $message = $_SESSION['flash'] ?? null;
 
     unset($_SESSION['flash']);
@@ -133,16 +123,7 @@ function getFlash(): ?string
 
 function logoutUser(): void
 {
-    /*
-     * TODO 6 — End the authenticated session.
-     *
-     * Suggested sequence:
-     * 1. Clear $_SESSION.
-     * 2. If PHP is using a session cookie, expire that cookie.
-     * 3. Destroy the server-side session.
-     *
-     * Do not merely redirect and leave the authenticated session alive.
-     */
+    //clear $_SESSION, expire any session cookies, and destroy the server-side session
 
     $_SESSION = [];
     if (ini_get('session.use_cookies')) {
