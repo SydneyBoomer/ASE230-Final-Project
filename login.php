@@ -1,15 +1,17 @@
 <?php
     /* current cookies needed:
-        is_logged_in
-        username
+        is_logged_in-- done
+        username-- done
     */
 
     require_once "helper.php";
+    require_once __DIR__ . '/profileLogic/auth.php';
 
     $user_id = "";
     $username = "";
     $email = "";
     $password_hash = "";
+    $role = "";
     $error = "";
 
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -28,6 +30,9 @@
         $userVerified = verifyPassword($password);
 
         if ($userVerified) {
+            //if they are a verified user, we now set them to be logged in
+            $_SESSION['is_logged_in'] = true;
+
             // recreate the authenticated user session
             session_regenerate_id(true);
 
