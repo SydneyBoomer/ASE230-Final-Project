@@ -1,5 +1,6 @@
 <?php
-    // Deal with cookies
+    require_once __DIR__ . '/profileLogic/auth.php';
+    logoutUser();
 
 ?>
 
