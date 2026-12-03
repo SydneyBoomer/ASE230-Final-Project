@@ -49,6 +49,7 @@ function loginUser(array $user): void
     //     'email' => ...,
     //     'role' => ...
     // ];
+    // 
     session_regenerate_id(true);
 
     $_SESSION['user'] = [
@@ -61,19 +62,10 @@ function loginUser(array $user): void
 
 function requireLogin(): void
 {
-    /*
-     * TODO 2 — Protect private pages.
-     *
-     * If the user is NOT logged in:
-     * 1. Remember the page they originally requested using $_SERVER['REQUEST_URI'].
-     * 2. Redirect to login.php.
-     * 3. Stop the current script with exit.
-     *
-     * A-HA:
-     * Hiding a navigation link is NOT access control.
-     * The SERVER must reject/redirect unauthorized requests.
-     */
-
+    //this function checks to make sure that the user is logged in
+    //if they are, they may proceed
+    //if they are not, the session will remember where they were trying to go and redirect them to login first
+    
     if (!isLoggedIn()) {
         $_SESSION['intended_url'] = $_SERVER['REQUEST_URI'];
 
@@ -84,19 +76,9 @@ function requireLogin(): void
 
 function requireRole(string $requiredRole): void
 {
-    /*
-     * TODO 3 — Authorization.
-     *
-     * First make sure the user is logged in.
-     * Then compare currentUser()['role'] with $requiredRole.
-     *
-     * If the logged-in user does not have permission:
-     * return HTTP 403 and stop the request.
-     *
-     * A-HA:
-     * Authentication asks "Who are you?"
-     * Authorization asks "Are you allowed to do this?"
-     */
+    // this function tackles authorization for a user to access a page
+    //their account must contain the role level required for the page
+
     requireLogin();
 
     if (currentUser()['role'] !== $requiredRole) {
