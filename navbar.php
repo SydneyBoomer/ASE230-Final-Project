@@ -1,5 +1,6 @@
 <?php
-    session_start();
+    //session_start();
+    require_once __DIR__ . '/profileLogic/auth.php';
 ?>
 
 <nav class="navbar">
