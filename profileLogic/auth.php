@@ -10,12 +10,8 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-/*
- * Return the currently authenticated user stored in the session.
- *
- * We store only the information the application needs. We DO NOT store
- * the user's password or password hash in the session.
- */
+// returns the authenticated user that is stored in the session
+// will only store information needed for the application (no password hash or password)
 function currentUser(): ?array
 {
     return $_SESSION['user'] ?? null;
