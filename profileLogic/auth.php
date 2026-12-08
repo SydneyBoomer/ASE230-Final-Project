@@ -1,13 +1,11 @@
 <?php
 
-/*
- * This file is included by pages that need session/authentication behavior.
- *
- * IMPORTANT:
- * session_start() must happen BEFORE any HTML is sent to the browser.
- * PHP uses the session cookie to reconnect this request with server-side
- * session data from an earlier request.
- */
+//file is included by pages accessible only with login behavior
+//(like personal bog, feed, friends, and viewing tickets)
+// session start must be before any HTML is sent to the browser
+// the session cookie from here is used by PHP to reconnect the request
+//  with the server-side from any previous requests
+
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
@@ -30,26 +28,8 @@ function isLoggedIn(): bool
 
 function loginUser(array $user): void
 {
-    /*
-     * TODO 1 — Complete login session creation.
-     *
-     * 1. Regenerate the session ID after successful authentication.
-     *    Why? The user's authentication state has just changed.
-     *
-     * 2. Store ONLY the fields the application needs in $_SESSION['user']:
-     *      id, name, email, role
-     *
-     * Do not store password_hash in the session.
-     */
-
-    // Example structure AFTER you implement it:
-    // $_SESSION['user'] = [
-    //     'id' => ...,
-    //     'name' => ...,
-    //     'email' => ...,
-    //     'role' => ...
-    // ];
-    // 
+    // create a login session with the user's information being pulled from our database
+    // includes values necessary for loading their bog, feed, and friends
     session_regenerate_id(true);
 
     $_SESSION['user'] = [
