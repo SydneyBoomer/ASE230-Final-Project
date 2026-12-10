@@ -4,6 +4,9 @@
         header('Location: login.php');
         exit();
     }
+    else{
+        break;
+    }
 
     // Get the user's name from the session
     $name = $_SESSION['username'] ?? 'User';
