@@ -27,7 +27,7 @@
         }
 
         // start verifying passwrd
-        $userVerified = verifyPassword($password);
+        $userVerified = verifyPassword($email, $password);
 
         if ($userVerified) {
             //if they are a verified user, we now set them to be logged in
