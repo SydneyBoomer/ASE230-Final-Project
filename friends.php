@@ -9,27 +9,28 @@ requireLogin();
 
 // Get the currently logged-in user
 $user = currentUser();
-$userId = $user['id'];
+$userId = (int)$user['id'];
 
 // Connect to database
 $conn = connectDB();
 
-$message = "";
 $search = trim($_GET['search'] ?? "");
+$message = getFlash();
 
-// Handle adding or removing friends
+// Handle friend actions
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $targetId = (int)($_POST['user_id'] ?? 0);
     $action = $_POST['action'] ?? "";
+    $search = trim($_POST['search'] ?? "");
 
-    // Prevent users from adding or removing themselves
     if ($targetId > 0 && $targetId !== $userId) {
 
+        // Send a friend request
         if ($action === "add") {
 
-            // Check whether a friendship already exists in either direction
-            $query = "SELECT friendship_id
+            // Check whether a friendship already exists
+            $query = "SELECT friendship_id, status
                       FROM friendships
                       WHERE (requester_id = ? AND receiver_id = ?)
                          OR (requester_id = ? AND receiver_id = ?)";
@@ -37,24 +38,83 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $stmt = $conn->prepare($query);
             $stmt->execute([$userId, $targetId, $targetId, $userId]);
 
-            if (!$stmt->fetch()) {
+            $existing = $stmt->fetch(PDO::FETCH_ASSOC);
 
-                // Send a friend request
-                $query = "INSERT INTO friendships (requester_id, receiver_id, status)
+            if (!$existing) {
+
+                $query = "INSERT INTO friendships
+                          (requester_id, receiver_id, status)
                           VALUES (?, ?, 'pending')";
 
                 $stmt = $conn->prepare($query);
                 $stmt->execute([$userId, $targetId]);
 
-                $message = "Friend request sent!";
+                setFlash("Friend request sent!");
+
+            } elseif ($existing['status'] === 'rejected') {
+
+                // Allow a new request after a previous rejection
+                $query = "UPDATE friendships
+                          SET requester_id = ?,
+                              receiver_id = ?,
+                              status = 'pending'
+                          WHERE friendship_id = ?";
+
+                $stmt = $conn->prepare($query);
+                $stmt->execute([
+                    $userId,
+                    $targetId,
+                    $existing['friendship_id']
+                ]);
+
+                setFlash("Friend request sent again!");
 
             } else {
-                $message = "A friendship or request already exists.";
+                setFlash("A friend request or friendship already exists.");
             }
+        }
 
-        } elseif ($action === "remove") {
+        // Accept an incoming friend request
+        elseif ($action === "accept") {
 
-            // Remove the friendship, regardless of who originally requested it
+            $query = "UPDATE friendships
+                      SET status = 'accepted'
+                      WHERE requester_id = ?
+                      AND receiver_id = ?
+                      AND status = 'pending'";
+
+            $stmt = $conn->prepare($query);
+            $stmt->execute([$targetId, $userId]);
+
+            if ($stmt->rowCount() > 0) {
+                setFlash("Friend request accepted!");
+            } else {
+                setFlash("That friend request could not be found.");
+            }
+        }
+
+        // Reject an incoming friend request
+        elseif ($action === "reject") {
+
+            $query = "UPDATE friendships
+                      SET status = 'rejected'
+                      WHERE requester_id = ?
+                      AND receiver_id = ?
+                      AND status = 'pending'";
+
+            $stmt = $conn->prepare($query);
+            $stmt->execute([$targetId, $userId]);
+
+            if ($stmt->rowCount() > 0) {
+                setFlash("Friend request rejected.");
+            } else {
+                setFlash("That friend request could not be found.");
+            }
+        }
+
+        // Remove an existing friend
+        elseif ($action === "remove") {
+
             $query = "DELETE FROM friendships
                       WHERE status = 'accepted'
                       AND ((requester_id = ? AND receiver_id = ?)
@@ -63,12 +123,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $stmt = $conn->prepare($query);
             $stmt->execute([$userId, $targetId, $targetId, $userId]);
 
-            $message = "Friend removed.";
+            if ($stmt->rowCount() > 0) {
+                setFlash("Friend removed.");
+            }
         }
     }
 
-    // Redirect to prevent the form from submitting again on refresh
-    header("Location: friends.php?search=" . urlencode($search));
+    // Refresh the page after submitting a form
+    $redirect = "friends.php";
+
+    if ($search !== "") {
+        $redirect .= "?search=" . urlencode($search);
+    }
+
+    header("Location: " . $redirect);
     exit;
 }
 
@@ -84,16 +152,41 @@ if ($search !== "") {
               AND NOT EXISTS (
                   SELECT 1
                   FROM friendships f
-                  WHERE (f.requester_id = ? AND f.receiver_id = u.user_id)
-                     OR (f.requester_id = u.user_id AND f.receiver_id = ?)
+                  WHERE (
+                      (f.requester_id = ? AND f.receiver_id = u.user_id)
+                      OR
+                      (f.requester_id = u.user_id AND f.receiver_id = ?)
+                  )
+                  AND f.status IN ('pending', 'accepted')
               )
               ORDER BY u.username";
 
     $stmt = $conn->prepare($query);
-    $stmt->execute(["%" . $search . "%", $userId, $userId, $userId]);
+    $stmt->execute([
+        "%" . $search . "%",
+        $userId,
+        $userId,
+        $userId
+    ]);
 
     $searchResults = $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
+
+// Get incoming friend requests
+$query = "SELECT
+            u.user_id,
+            u.username AS requester_username,
+            f.created_at
+          FROM friendships f
+          JOIN users u ON u.user_id = f.requester_id
+          WHERE f.receiver_id = ?
+          AND f.status = 'pending'
+          ORDER BY f.created_at DESC";
+
+$stmt = $conn->prepare($query);
+$stmt->execute([$userId]);
+
+$incomingRequests = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 // Get current friends
 $query = "SELECT u.user_id, u.username
@@ -119,7 +212,6 @@ $friends = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bogr - Find Friends</title>
     <link rel="stylesheet" href="styles.css">
@@ -132,6 +224,12 @@ $friends = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <main class="container">
 
         <h1>Find Friends</h1>
+
+        <?php if ($message): ?>
+            <p class="friend-message">
+                <?= htmlspecialchars($message) ?>
+            </p>
+        <?php endif; ?>
 
         <!-- Search for users -->
         <section class="friend-search">
@@ -168,15 +266,21 @@ $friends = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                     <?= htmlspecialchars($result['username']) ?>
                                 </span>
 
-                                <form method="post" action="friends.php?search=<?= urlencode($search) ?>">
+                                <form method="post" action="friends.php">
+
                                     <input type="hidden" name="user_id"
                                            value="<?= $result['user_id'] ?>">
 
-                                    <input type="hidden" name="action" value="add">
+                                    <input type="hidden" name="action"
+                                           value="add">
+
+                                    <input type="hidden" name="search"
+                                           value="<?= htmlspecialchars($search) ?>">
 
                                     <button type="submit" class="btn">
                                         Add Friend
                                     </button>
+
                                 </form>
 
                             </div>
@@ -185,7 +289,7 @@ $friends = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                     <?php else: ?>
 
-                        <p>No users found.</p>
+                        <p>No available users found.</p>
 
                     <?php endif; ?>
 
@@ -194,6 +298,61 @@ $friends = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <?php endif; ?>
 
         </section>
+ 
+        <!-- Incoming friend requests -->
+        <section class="incoming-requests">
+
+            <h2>Incoming Friend Requests</h2>
+
+            <?php if (count($incomingRequests) > 0): ?>
+
+                <?php foreach ($incomingRequests as $request): ?>
+
+                    <div class="friend-item">
+
+                        <span class="friend-request-name">
+                            <?= htmlspecialchars($request['requester_username']) ?>
+                        </span>
+
+                        <div class="friend-actions">
+
+                            <form method="post" action="friends.php">
+                                <input type="hidden" name="user_id"
+                                    value="<?= $request['user_id'] ?>">
+                                <input type="hidden" name="action"
+                                    value="accept">
+
+                                <button type="submit" class="btn">
+                                    Accept
+                                </button>
+                            </form>
+
+                            <form method="post" action="friends.php">
+                                <input type="hidden" name="user_id"
+                                    value="<?= $request['user_id'] ?>">
+                                <input type="hidden" name="action"
+                                    value="reject">
+
+                                <button type="submit" class="btn btn-danger">
+                                    Reject
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                <?php endforeach; ?>
+
+            <?php else: ?>
+
+                <p>You don't have any incoming friend requests.</p>
+
+            <?php endif; ?>
+
+        </section>
+
+
 
         <!-- Current friends -->
         <section class="current-friends">
@@ -211,14 +370,17 @@ $friends = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         </span>
 
                         <form method="post" action="friends.php">
+
                             <input type="hidden" name="user_id"
                                    value="<?= $friend['user_id'] ?>">
 
-                            <input type="hidden" name="action" value="remove">
+                            <input type="hidden" name="action"
+                                   value="remove">
 
                             <button type="submit" class="btn btn-danger">
                                 Remove Friend
                             </button>
+
                         </form>
 
                     </div>
