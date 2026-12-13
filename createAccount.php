@@ -46,6 +46,8 @@
 
          addUser($username, $email, $password);
          */
+
+         addUser($username, $email, $password);
     }
 
 ?>
