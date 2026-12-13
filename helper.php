@@ -48,7 +48,6 @@ function addUser($username, $email, $password) {
     $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
 
-    $conn = connectDB();
     // Create the new account
     // SQL automatically assigns the default role of 'user'
     $query = "INSERT INTO users (username, email, password_hash)
