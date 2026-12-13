@@ -48,7 +48,7 @@
                 <span id="theme-text">Dark Mode</span>
             </button>
 
-            <?php if (isset($_SESSION['is_logged_in']) && $_SESSION['is_logged_in'] === true): ?>
+            <?php if (isLoggedIn()): ?>
 
                 <a href="logout.php" class="btn btn-accent">
                     <span class="login-icon">⇥</span>
