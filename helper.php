@@ -45,7 +45,7 @@ function addUser($username, $email, $password) {
     }
 
     // Hash the password before storing it
-    $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+    //$passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
     if ($user) {
         //if the user already exists, send them to login.php
@@ -54,39 +54,26 @@ function addUser($username, $email, $password) {
         exit;
     }
     else{
-
-        $conn = connectDB();
-
-        $query = "INSERT INTO users (username, email, password)
-                    VALUES (?, ?, ?)";
+        // Hash the password before storing it
+        $passwordHash = password_hash($password, PASSWORD_DEFAULT);    
+        
+        // Create the new account
+        // SQL automatically assigns the default role of 'user'
+        $query = "INSERT INTO users (username, email, password_hash)
+                VALUES (?, ?, ?)";
 
         $stmt = $conn->prepare($query);
 
         $stmt->execute([
             $username,
             $email,
-            $password
+            $passwordHash
         ]);
 
         // Return user to their feed after creating the account
         header("Location: feed.php");
-        exit;
+        return true;
     }
-
-    // Create the new account
-    // SQL automatically assigns the default role of 'user'
-    $query = "INSERT INTO users (username, email, password_hash)
-              VALUES (?, ?, ?)";
-
-    $stmt = $conn->prepare($query);
-
-    $stmt->execute([
-        $username,
-        $email,
-        $passwordHash
-    ]);
-
-    return true;
 }
 
 ?>

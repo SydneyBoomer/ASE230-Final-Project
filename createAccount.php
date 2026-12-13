@@ -48,6 +48,7 @@
          */
 
          addUser($username, $email, $password);
+         
     }
 
 ?>
