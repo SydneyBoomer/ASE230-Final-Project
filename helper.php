@@ -47,6 +47,31 @@ function addUser($username, $email, $password) {
     // Hash the password before storing it
     $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
+    if ($user) {
+        //if the user already exists, send them to login.php
+        header('Location: login.php');
+        echo "Account already exists under this email."
+        exit;
+    }
+    else{
+
+        $conn = connectDB();
+
+        $query = "INSERT INTO users (username, email, password)
+                    VALUES (?, ?, ?)";
+
+        $stmt = $conn->prepare($query);
+
+        $stmt->execute([
+            $username,
+            $email,
+            $password
+        ]);
+
+        // Return user to their feed after creating the account
+        header("Location: feed.php");
+        exit;
+    }
 
     // Create the new account
     // SQL automatically assigns the default role of 'user'
