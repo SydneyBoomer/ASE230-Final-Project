@@ -1,12 +1,12 @@
 <?php
 
-require_once __DIR__ . '/../db/db.php';
+require_once __DIR__ . '../db/db.php';
 
 function verifyPassword($email, $pwd) {
 
     $conn = connectDB();
 
-    $query = "SELECT id, username, email, role, password_hash
+    $query = "SELECT user_id, username, email, role, password_hash
               FROM users
               WHERE email = ?";
 
