@@ -45,7 +45,7 @@ function addUser($username, $email, $password){
     if ($user) {
         //if the user already exists, send them to login.php
         header('Location: login.php');
-        echo "Account already exists under this email."
+        echo "Account already exists under this email.";
         exit;
     }
     else{
