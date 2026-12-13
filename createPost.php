@@ -1,3 +1,4 @@
+
 <?php
 
     require_once "helper.php";
@@ -6,13 +7,104 @@
     // Check if the user is logged in
     requireLogin();
 
+    // Get the currently logged-in user
     $user = currentUser();
-    $post_id = "";
-    $user_id = "";
+
     $title = "";
     $content = "";
-    $image_path = "";
-    $created_at = "";
+    $error = "";
+
+    if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+        // Get form information
+        $title = trim($_POST["title"] ?? "");
+        $content = trim($_POST["content"] ?? "");
+
+        // Make sure post content is not empty
+        if ($content === "") {
+            $error = "Post content is required.";
+        }
+
+        // Only continue if there are no errors
+        if ($error === "") {
+
+            $image_path = null;
+
+            // Check if an image was uploaded
+            if (isset($_FILES["image"]) && $_FILES["image"]["error"] !== UPLOAD_ERR_NO_FILE) {
+
+                if ($_FILES["image"]["error"] !== UPLOAD_ERR_OK) {
+                    $error = "There was an error uploading your image.";
+                } else {
+
+                    // Check image file size (5 MB maximum)
+                    if ($_FILES["image"]["size"] > 5 * 1024 * 1024) {
+                        $error = "Image must be smaller than 5 MB.";
+                    } else {
+
+                        // Check that the uploaded file is an actual image
+                        $fileInfo = finfo_open(FILEINFO_MIME_TYPE);
+                        $mimeType = finfo_file($fileInfo, $_FILES["image"]["tmp_name"]);
+                        finfo_close($fileInfo);
+
+                        $allowedTypes = [
+                            "image/jpeg" => "jpg",
+                            "image/png" => "png",
+                            "image/gif" => "gif",
+                            "image/webp" => "webp"
+                        ];
+
+                        if (!isset($allowedTypes[$mimeType])) {
+                            $error = "Only JPG, PNG, GIF, and WEBP images are allowed.";
+                        } else {
+
+                            // Create a unique image filename
+                            $fileName = bin2hex(random_bytes(16)) . "." . $allowedTypes[$mimeType];
+
+                            $uploadDirectory = __DIR__ . "/uploads/posts/";
+
+                            // Make sure the upload folder exists
+                            if (!is_dir($uploadDirectory)) {
+                                mkdir($uploadDirectory, 0755, true);
+                            }
+
+                            // Move the uploaded image into the folder
+                            if (move_uploaded_file(
+                                $_FILES["image"]["tmp_name"],
+                                $uploadDirectory . $fileName
+                            )) {
+                                $image_path = "uploads/posts/" . $fileName;
+                            } else {
+                                $error = "Could not save the uploaded image.";
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Save post to database
+            if ($error === "") {
+
+                $conn = connectDB();
+
+                $query = "INSERT INTO posts (user_id, title, content, image_path)
+                          VALUES (?, ?, ?, ?)";
+
+                $stmt = $conn->prepare($query);
+
+                $stmt->execute([
+                    $user['id'],
+                    $title === "" ? null : $title,
+                    $content,
+                    $image_path
+                ]);
+
+                // Return user to their feed after creating the post
+                header("Location: feed.php");
+                exit;
+            }
+        }
+    }
 
 ?>
 
@@ -21,7 +113,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bogr</title>
+    <title>Bogr - Create Post</title>
 
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -31,45 +123,43 @@
     <?php include 'navbar.php'; ?>
 
     <main class="container">
-        
+
         <h1>CREATE POST</h1>
 
         <div class="create-post">
 
-        <h3>What's on your mind...?</h3>
+            <h3>What's on your mind, <?= htmlspecialchars($user['username']) ?>?</h3>
 
-            <form method="post" class="post-content">
-                <div>
-                    <label>Email:</label>
-                    <input type="email" name="email" required>
-                </div>
-                <div>
-                    <label>Password:</label>
-                    <input type="password" name="password" required>
+            <form method="post" enctype="multipart/form-data" class="create-post-form">
+
+                <textarea
+                    id="content"
+                    name="content"
+                    class="form-textarea"
+                    placeholder="Write your thoughts here..."
+                    required
+                ><?= htmlspecialchars($content) ?></textarea>
+
+                <div class="file-upload">
+                    <label for="image">Upload Image (Optional):</label>
+                    <input
+                        type="file"
+                        id="image"
+                        name="image"
+                        accept="image/jpeg,image/png,image/gif,image/webp"
+                    >
                 </div>
 
                 <?php if ($error !== ""): ?>
-                    <span>
-                        <?= htmlspecialchars($error) ?>
-                    </span><br>
+                    <span><?= htmlspecialchars($error) ?></span>
                 <?php endif; ?>
 
-                <?php if (isset($userVerified) && $userVerified): ?>
-                    <span>
-                        User Is Authenticated.
-                    </span><br>
-                <?php endif; ?>
-
-                <?php if (isset($userVerified) && !$userVerified): ?>
-                    <span>
-                        Cannot verify user password.
-                    </span><br>
-                <?php endif; ?>
-
-                <button type="submit">Log In</button>
+                <button type="submit" class="btn">Post</button>
 
             </form>
+
         </div>
+
     </main>
 
     <script src="scripts/navbar.js"></script>

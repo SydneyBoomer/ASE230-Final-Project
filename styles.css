@@ -876,3 +876,88 @@ main {
     outline: 3px solid #FAF7F2;
     outline-offset: 3px;
 }
+
+/* CREATE POST */
+.create-post {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    padding: 0 8px 12px;
+    background: var(--color-secondary);
+    border-radius: var(--radius-large);
+    position: relative;
+    z-index: 1;
+}
+
+.create-post h3 {
+    background: var(--color-accent-light);
+    color: var(--color-text);
+    text-align: center;
+    font-size: 1rem;
+    padding: 12px;
+    border-radius: var(--radius-large);
+    margin-bottom: 15px;
+}
+
+.create-post-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.create-post-form .form-textarea {
+    width: 100%;
+    height: 150px;
+    min-height: 150px;
+    padding: 12px;
+    background: var(--color-background);
+    color: var(--color-text);
+    border: 1px solid var(--color-text);
+    border-radius: var(--radius-large);
+    resize: none;
+    font-family: var(--font-body);
+}
+
+.file-upload {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 5px;
+    color: var(--color-text-inverse);
+    font-size: 0.8rem;
+}
+
+.file-upload input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+    color: var(--color-text-inverse);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+}
+
+.file-upload input[type="file"]::file-selector-button {
+    background: var(--color-accent-light);
+    color: var(--color-text);
+    border: none;
+    border-radius: var(--radius-small);
+    padding: 5px 10px;
+    margin-right: 8px;
+    cursor: pointer;
+    font-family: var(--font-body);
+}
+
+.create-post-form .btn {
+    align-self: center;
+    width: 88px;
+    padding: 5px 12px;
+    background: var(--color-accent-light);
+    color: var(--color-text);
+    border: none;
+    border-radius: var(--radius-large);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.create-post-form .btn:hover {
+    background: var(--color-primary-light);
+}
