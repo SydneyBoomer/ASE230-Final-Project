@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 10, 2026 at 09:00 PM
+-- Generation Time: Dec 13, 2026 at 07:45 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -92,6 +92,13 @@ CREATE TABLE `posts` (
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `posts`
+--
+
+INSERT INTO `posts` (`post_id`, `user_id`, `title`, `content`, `image_path`, `created_at`, `updated_at`) VALUES
+(1, 3, NULL, 'Test post', NULL, '2026-12-13 18:44:44', '2026-12-13 18:44:44');
+
 -- --------------------------------------------------------
 
 --
@@ -103,15 +110,16 @@ CREATE TABLE `users` (
   `username` varchar(50) NOT NULL,
   `email` varchar(255) NOT NULL,
   `password_hash` varchar(255) NOT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `role` varchar(8) NOT NULL DEFAULT 'user'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`user_id`, `username`, `email`, `password_hash`, `created_at`) VALUES
-(3, 'demo_user', 'demo@gmail.com', '$2y$10$3h6O4EV37PAee0rkfE/X2OADuCd2x1qSlfM/6mokDC2cKWCD2z1k2', '2026-12-08 19:51:52');
+INSERT INTO `users` (`user_id`, `username`, `email`, `password_hash`, `created_at`, `role`) VALUES
+(3, 'demo_user', 'demo@gmail.com', '$2y$10$3h6O4EV37PAee0rkfE/X2OADuCd2x1qSlfM/6mokDC2cKWCD2z1k2', '2026-12-08 19:51:52', 'user');
 
 --
 -- Indexes for dumped tables
@@ -188,7 +196,7 @@ ALTER TABLE `likes`
 -- AUTO_INCREMENT for table `posts`
 --
 ALTER TABLE `posts`
-  MODIFY `post_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `post_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `users`
