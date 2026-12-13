@@ -14,10 +14,15 @@
 
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $email = trim($_POST["email"]) ?? "";
+        $username = trim($_POST["username"]) ?? "";
         $password = $_POST["password"] ?? "";
 
         if ($email === "") {
             $error = "Email is required.";
+        }
+
+        if ($username === ""){
+            $error = $error . "Username is required.";
         }
 
         if ($password === "") {
@@ -47,8 +52,18 @@
          addUser($username, $email, $password);
          */
 
-         addUser($username, $email, $password);
-         
+         if ($error === "") {          
+            if (addUser($username, $email, $password)){
+                header('Location: feed.php');
+                exit;
+            }
+            else{
+                echo "Account already exists for this email.";
+                header('Location: login.php');
+                exit;
+            }
+         }
+
     }
 
 ?>
@@ -79,7 +94,7 @@
                 </div>
                 <div>
                     <label>Username:</label>
-                    <input type="username" name="username" required>
+                    <input type="text" name="username" required>
                 </div>
                 <div>
                     <label>Password:</label>
