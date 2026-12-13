@@ -54,7 +54,7 @@
 
          if ($error === "") {          
             if (addUser($username, $email, $password)){
-                header('Location: feed.php');
+                header('Location: login.php');
                 exit;
             }
             else{
