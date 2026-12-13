@@ -1,17 +1,14 @@
 <?php
 
-if(!isset($_SESSION["is_logged_in"])) {
-    $_SESSION["is_logged_in"] = false;
-} else {
-    $_SESSION["is_logged_in"] = true;
-}
+require_once "helper.php";
+require_once __DIR__ . '/profileLogic/auth.php';
 
+// Check if the user is logged in
+requireLogin();
 
-if (!isset($_SESSION['is_logged_in']) || !$_SESSION['is_logged_in'] === true) {
-    // if not logged in, redirect to their feed
-    header("Location: index.php");
-    exit;
-}
+// Get the currently logged-in user
+$user = currentUser();
+
 ?>
 
 <!DOCTYPE html>

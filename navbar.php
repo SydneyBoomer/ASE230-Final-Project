@@ -1,6 +1,8 @@
 <?php
-    //session_start();
-    require_once __DIR__ . '/profileLogic/auth.php';
+
+require_once "helper.php";
+require_once __DIR__ . '/profileLogic/auth.php';
+
 ?>
 
 <nav class="navbar">
@@ -26,9 +28,13 @@
             ?>
 
                     <ul class="navbar-links">
+                        <?php
+                        $feedPage = isLoggedIn() ? 'feed.php' : 'index.php';
+                        ?>
+
                         <li>
-                            <a href="feed.php"
-                            class="<?= $currentPage === 'feed.php' ? 'active' : '' ?>">
+                            <a href="<?= $feedPage ?>"
+                            class="<?= $currentPage === $feedPage ? 'active' : '' ?>">
                                 Bog Feed
                             </a>
                         </li>
