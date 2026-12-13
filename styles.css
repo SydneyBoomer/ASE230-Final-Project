@@ -1000,3 +1000,63 @@ main {
     font-weight: 600;
     color: var(--color-primary-dark);
 }
+
+
+/* FRIENDS PAGE */
+
+.friend-search,
+.current-friends {
+    max-width: 800px;
+    margin: 30px auto;
+}
+
+.friend-search-form {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.friend-search-form .form-input {
+    flex: 1;
+}
+
+.search-results,
+.current-friends {
+    margin-top: 25px;
+}
+
+.friend-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    margin: 10px 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+}
+
+.friend-item form {
+    margin: 0;
+}
+
+.btn-danger {
+    background: var(--color-danger);
+    color: var(--color-text-inverse);
+}
+
+.btn-danger:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 500px) {
+    .friend-search-form {
+        flex-direction: column;
+    }
+
+    .friend-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

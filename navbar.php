@@ -32,6 +32,9 @@
                 <li>
                     <a href="profile.php">Your Bog</a>
                 </li>
+                <li>
+                    <a href="friends.php">Grow Bog</a>
+                </li>
             </ul>
 
         </div>
