@@ -25,7 +25,7 @@
         }
 
         // start verifying passwrd
-        $userVerified = verifyPassword($password);
+        /*$userVerified = verifyPassword($password);
 
         if ($userVerified) {
             // recreate the authenticated user session
@@ -33,7 +33,19 @@
 
             header("Location: feed.php");
             exit;
-        }
+        }*/
+        
+        /*
+         *Create an array variable to send the chosen information to the database
+         will be included in helper.php
+         $newUser = [
+            'email' => $email,
+            'username' => $username,
+            'password' => $password
+         ];
+
+         addUser($username, $email, $password);
+         */
     }
 
 ?>
