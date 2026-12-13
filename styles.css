@@ -961,3 +961,42 @@ main {
 .create-post-form .btn:hover {
     background: var(--color-primary-light);
 }
+
+/* PROFILE POSTS */
+
+.profile-posts {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+.profile-post {
+    width: 100%;
+}
+
+.profile-post-image {
+    display: block;
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    margin: 15px auto;
+    border-radius: var(--radius-medium);
+}
+
+.post-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+}
+
+.post-likes {
+    font-weight: 600;
+    color: var(--color-primary-dark);
+}
