@@ -1,21 +1,13 @@
 <?php
-    /* current cookies needed:
-        is_logged_in-- done
-        username-- done
-    */
-
     require_once "helper.php";
     require_once __DIR__ . '/profileLogic/auth.php';
 
-    $user_id = "";
-    $username = "";
     $email = "";
-    $password_hash = "";
-    $role = "";
+    $password = "";
     $error = "";
 
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
-        $email = trim($_POST["email"]) ?? "";
+        $email = trim($_POST["email"] ?? "");
         $password = $_POST["password"] ?? "";
 
         if ($email === "") {
@@ -23,24 +15,24 @@
         }
 
         if ($password === "") {
-            $error = $error . "Password is required.";
+            $error .= " Password is required.";
         }
 
-        // start verifying passwrd
-        $userVerified = verifyPassword($email, $password);
+        if ($error === "") {
+            // Verify the user and retrieve their information
+            $user = verifyPassword($email, $password);
 
-        if ($userVerified) {
-            //if they are a verified user, we now set them to be logged in
-            $_SESSION['is_logged_in'] = true;
+            if ($user) {
+                // Store the authenticated user in the session
+                loginUser($user);
 
-            // recreate the authenticated user session
-            session_regenerate_id(true);
-
-            header("Location: feed.php");
-            exit;
+                header("Location: feed.php");
+                exit;
+            } else {
+                $error = "Cannot verify user password.";
+            }
         }
     }
-
 ?>
 
 <!DOCTYPE html>

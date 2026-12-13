@@ -1,16 +1,15 @@
 <?php
 
-require_once __DIR__ . '..\db\db.php';
+require_once __DIR__ . '/../db/db.php';
 
-function verifyPassword ($email, $pwd) {
-    
-    //create password hash
-    //$hash = password_hash($storedPwd, PASSWORD_DEFAULT);
+function verifyPassword($email, $pwd) {
 
     $conn = connectDB();
 
-    $query = "SELECT password_hash FROM users WHERE email = ?";
-    
+    $query = "SELECT id, username, email, role, password_hash
+              FROM users
+              WHERE email = ?";
+
     $stmt = $conn->prepare($query);
     $stmt->execute([$email]);
 
@@ -24,7 +23,11 @@ function verifyPassword ($email, $pwd) {
     // Verify password
     $isVerified = password_verify($pwd, $user["password_hash"]);
 
-    return $isVerified;
+    if (!$isVerified) {
+        return false;
+    }
+
+    return $user;
 }
 
 ?>

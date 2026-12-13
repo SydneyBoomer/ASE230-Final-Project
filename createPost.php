@@ -1,6 +1,7 @@
 <?php
 
-    require_once  __DIR__ . 'profileLogic/auth.php';
+    require_once "helper.php";
+    require_once __DIR__ . '/profileLogic/auth.php';
 
     // Check if the user is logged in
     requireLogin();
