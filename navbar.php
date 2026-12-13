@@ -20,22 +20,41 @@
                 Bogr
             </span>
 
-            <ul class="navbar-links">
-                <li>
-                    <a href="feed.php" class="active">Bog Feed</a>
-                </li>
+            
+            <?php
+            $currentPage = basename($_SERVER['PHP_SELF']);
+            ?>
 
-                <li>
-                    <a href="createPost.php">Bog Submission</a>
-                </li>
+                    <ul class="navbar-links">
+                        <li>
+                            <a href="feed.php"
+                            class="<?= $currentPage === 'feed.php' ? 'active' : '' ?>">
+                                Bog Feed
+                            </a>
+                        </li>
 
-                <li>
-                    <a href="profile.php">Your Bog</a>
-                </li>
-                <li>
-                    <a href="friends.php">Grow Bog</a>
-                </li>
-            </ul>
+                        <li>
+                            <a href="createPost.php"
+                            class="<?= $currentPage === 'createPost.php' ? 'active' : '' ?>">
+                                Bog Submission
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="profile.php"
+                            class="<?= $currentPage === 'profile.php' ? 'active' : '' ?>">
+                                Your Bog
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="friends.php"
+                            class="<?= $currentPage === 'friends.php' ? 'active' : '' ?>">
+                                Grow Bog
+                            </a>
+                        </li>
+                    </ul>
+
 
         </div>
 
