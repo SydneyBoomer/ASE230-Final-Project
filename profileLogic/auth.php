@@ -29,7 +29,7 @@ function loginUser(array $user): void
     session_regenerate_id(true);
 
     $_SESSION['user'] = [
-        'id' => $user['id'],
+        'id' => $user['user_id'],
         'username' => $user['username'],
         'email' => $user['email'],
         'role' => $user['role']

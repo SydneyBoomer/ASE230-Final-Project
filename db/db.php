@@ -5,24 +5,23 @@ $host = "127.0.0.1";
 $db = "bogr";
 $charset = "utf8";
 
-$user = "root";
+$dbUser = "root";
 $pwd = "";
 
 function connectDB() {
-    global $host, $db, $charset, $user, $pwd;
+    global $host, $db, $charset, $dbUser, $pwd;
 
-    // use pdo to create a reusable connection
-    $conn = new PDO("mysql:host=$host;dbname=$db;charset=$charset", $user, $pwd);
+    $conn = new PDO(
+        "mysql:host=$host;dbname=$db;charset=$charset", $dbUser, $pwd
+    );
 
     return $conn;
 }
 
 function executeQuery($conn, $query, $data=[]) {
-    // prepare statement
     $stmt = $conn->prepare($query);
-
-    // execute query
     $stmt->execute($data);
-    return $stmt; 
+
+    return $stmt;
 }
 ?>
