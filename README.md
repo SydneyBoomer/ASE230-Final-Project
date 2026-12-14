@@ -1,56 +1,88 @@
-<h1>ASE 230 Final Project</h1>
+# Bogr
 
-<h2>Objective</h2>
+Bogr is a small Tumblr-inspired social blogging application built as the ASE 230 final project. Users can create accounts, publish text and image posts, connect with other users, and contact support. Administrators can review and update support requests.
 
-The purpose of the final project is to apply the major server-side programming concepts covered in class by developing a scaled-down version of an established type of web application.
+## Team
 
-Choose one of the following project categories:
+- Sydney Boomer
+- Victoria Deitsch
 
-<ul>
-<li>E-commerce web application, similar to eBay</li>
-<li>Video-sharing web application, similar to YouTube</li>
-<li>Social media web application, similar to Facebook</li>
-<li>Ticketing web application, similar to Ticketmaster</li>
-<li>Job recruitment web application, similar to Indeed</li>
-</ul>
-You are not expected to recreate the complete commercial website. Instead, you will identify its core server-side functionality, select a realistic subset of those features, and build your own simplified implementation.
+## Implemented Features
 
-The final application must also satisfy the common technical requirements listed below, regardless of which project category you choose.
+- User registration, password hashing, login, logout, and session-based access control.
+- Public welcome page and authenticated-user pages.
+- Create text posts with an optional image upload. Uploads are size-limited and checked by MIME type.
+- A user profile that displays the signed-in user's posts.
+- Search for users, send friend requests, accept or reject incoming requests, and remove friends.
+- Support request form with Tumblr-related categories and server-side validation.
+- User support-request history and status display.
+- Admin-only support inbox with search, status/topic filters, and status updates.
+- Responsive layouts, shared navigation, and a light/dark theme toggle.
 
-The purpose of this proposal is to define what you intend to build and demonstrate that your proposed scope is realistic, sufficiently substantial, and aligned with the goals of ASE 230.
+## Requirements
 
-<h2>Common Project Requirements</h2>
-Every project, regardless of application category, must include the following:
+- Windows with [XAMPP](https://www.apachefriends.org/) or another local PHP and MySQL/MariaDB environment.
+- PHP 8.2 or newer, with PDO MySQL (`pdo_mysql`) and Fileinfo (`fileinfo`) enabled.
+- MySQL or MariaDB. The project was developed with MariaDB 10.4.
+- A modern web browser.
 
-User Interface
-<ul>
- <li>Responsive design that works reasonably well on both desktop and mobile devices</li>
- <li>Dynamic content rendering based on server-side data or application state</li>
-</ul>
-Data and Interaction
-<ul>
- <li>Database integration</li>
- <li>Form processing</li>
- <li>User input handling and validation</li>
- <li>Persistent storage and retrieval of application data</li>
-</ul>
-Security and Access Control
-<ul>
- <li>User authentication</li>
- <ul>
-  <li>Login</li>
-  <li>Logout</li>
- </ul>
- <li>Secure handling of user and application data</li>
- <li>Three levels of access:</li>
- <ul>
-  <li>Public access</li>
-  <li>Authenticated user access</li>
-  <li>Administrator access</li>
- </ul>
-</ul>
-Your selected application category must be designed around these requirements.
+## Installation and Configuration
 
-For example, a ticketing application should not simply display events. It should include functionality such as public event browsing, authenticated-user reservations, and administrative event management.
+1. Install and start Apache and MySQL in XAMPP.
+2. Place or clone this repository into the web root. For the default project URL below, use:
+   `https://github.com/SydneyBoomer/ASE230-Final-Project.git`
+3. If your local database does not use XAMPP's defaults, update the connection settings in `db/db.php`. The defaults are database `bogr`, host `127.0.0.1`, user `root`, and a blank password; these are for local development only.
+4. Create and import the database as described in [Database Setup](#database-setup).
+5. Ensure PHP can write to `uploads\posts` so image posts can be saved.
 
-Likewise, an e-commerce application might provide public product browsing, authenticated-user purchasing or listing functionality, and administrative management of products or users.
+## Database Setup
+
+The application uses MySQL/MariaDB and PDO. The base schema and sample data are in `db/bogr.sql`.
+
+### Using phpMyAdmin
+
+1. Open `http://localhost/phpmyadmin`.
+2. Create a database named `bogr` using `utf8mb4`.
+3. Select the `bogr` database, choose **Import**, and import `db/bogr.sql`.
+4. Select `bogr` again and import `db/create_support_tickets.sql`. This migration is safe to run if the support table is already present.
+
+The SQL dump includes the application tables and a sample `demo_user` record. The support-ticket migration creates the table used by the user support page and admin inbox.
+
+To grant administrator access to the demo admin account after registering it (see [Demo Accounts](#demo-accounts)), run:
+
+```sql
+UPDATE users
+SET role = 'admin'
+WHERE email = 'admin@bogr.test';
+```
+
+## Launching the Application
+
+1. Start Apache and MySQL in XAMPP.
+2. Visit `http://localhost/ASE230/ASE230-Final-Project/pages/home/index.php`.
+3. Create an account at `http://localhost/ASE230/ASE230-Final-Project/pages/createAccount/createAccount.php`, or sign in at `http://localhost/ASE230/ASE230-Final-Project/pages/login/login.php`.
+4. After login, use the navbar to visit the profile, friends, post creation, and support pages. An administrator sees the support inbox in place of the regular support link.
+
+If you put the project in a different folder under the web root, replace `ASE230/ASE230-Final-Project` in the URLs with that folder path.
+
+## Demo Accounts
+
+These are local demonstration credentials. They are present in the populated development database. For a fresh import, register the accounts through the create-account page using the emails and passwords below, then run the SQL role update above to enable the admin account.
+
+| Access | Username | Email (login) | Password |
+|---|---|---|---|
+| Authenticated user | `mossy_mira` | `mossy_mira@bogr.test` | `014b20afc57852c4338215c1` |
+| Authenticated user | `starlit_post` | `starlit_post@bogr.test` | `34c1ea30e2350e1e8772335c` |
+| Administrator | `admin` | `admin@bogr.test` | `260b5c29bd6ce300ee6d24ef` |
+
+These accounts and passwords are for local evaluation only. Do not reuse them outside this project.
+
+## Known Limitations
+
+- Comments has a database table, but the corresponding user-facing interactions are not implemented.
+- Support requests can be viewed and have their status changed by admins, but there is no ticket-reply or email-notification workflow.
+- Administrator roles must currently be assigned directly in the database; there is no admin user-management screen.
+
+## Repository
+
+[github.com/SydneyBoomer/ASE230-Final-Project](https://github.com/SydneyBoomer/ASE230-Final-Project)
