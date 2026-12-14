@@ -60,7 +60,8 @@
     --color-accent-dark: #25B52B;
     --color-accent-light: #344A31;
 
-    --color-secondary: #C3A3C9;
+    /* --color-secondary: #C3A3C9; */
+    --color-secondary: #8B6F91;
     --color-secondary-light: #3D3041;
 
     --color-background: #211D23;
