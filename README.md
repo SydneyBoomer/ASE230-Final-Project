@@ -80,9 +80,7 @@ These accounts and passwords are for local evaluation only. Do not reuse them ou
 
 ## Known Limitations
 
-- The authenticated feed page is currently a placeholder; it does not yet show a combined feed of posts.
-- Profiles currently show only the signed-in user's own posts. Public profile browsing and friends-only post visibility are not implemented.
-- Likes and comments have database tables, but the corresponding user-facing interactions are not implemented.
+- Comments has a database table, but the corresponding user-facing interactions are not implemented.
 - Support requests can be viewed and have their status changed by admins, but there is no ticket-reply or email-notification workflow.
 - Administrator roles must currently be assigned directly in the database; there is no admin user-management screen.
 
