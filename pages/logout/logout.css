@@ -1,0 +1,89 @@
+.logout-page {
+    display: grid;
+    min-height: calc(100vh - var(--navbar-height));
+    place-items: center;
+    padding: 48px 20px;
+}
+
+.logout-card {
+    width: min(100%, 680px);
+    padding: clamp(32px, 6vw, 64px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    background:
+        radial-gradient(circle at 100% 0, var(--color-secondary-light), transparent 38%),
+        var(--color-surface);
+    box-shadow: var(--shadow-medium);
+    text-align: center;
+}
+
+.logout-mark {
+    display: grid;
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 22px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-accent-light);
+    color: var(--color-success);
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.logout-eyebrow {
+    margin-bottom: 8px;
+    color: var(--color-secondary);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.logout-card h1 {
+    margin-bottom: 16px;
+    font-size: clamp(2rem, 5vw, 3rem);
+    letter-spacing: -0.035em;
+}
+
+.logout-message {
+    max-width: 470px;
+    margin: 0 auto;
+    color: var(--color-text-light);
+    font-size: 1.05rem;
+}
+
+.logout-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px 24px;
+    margin-top: 30px;
+}
+
+.logout-home-link {
+    color: var(--color-secondary);
+    font-weight: 700;
+}
+
+.logout-home-link:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+    .logout-page {
+        padding: 32px 16px;
+    }
+
+    .logout-card {
+        border-radius: var(--radius-medium);
+    }
+
+    .logout-actions {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 14px;
+    }
+}

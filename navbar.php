@@ -31,6 +31,7 @@ require_once __DIR__ . '/authorization/auth.php';
                         <?php
                         $feedPage = isLoggedIn() ? '../feed/feed.php' : '../home/index.php';
                         $supportPage = isLoggedIn() && currentUser()['role'] === 'admin' ? '../admin/admin.php' : '../support/support.php';
+                        $supportLabel = $supportPage === '../admin/admin.php' ? 'Support Inbox' : 'Support';
                         ?>
 
                         <li>
@@ -62,9 +63,9 @@ require_once __DIR__ . '/authorization/auth.php';
                         </li>
 
                         <li>
-                            <a href="<?= $reportPage ?>"
-                            class="<?= $currentPage === basename($reportPage) ? 'active' : '' ?>">
-                                ⚠ Support
+                            <a href="<?= $supportPage ?>"
+                            class="<?= $currentPage === basename($supportPage) ? 'active' : '' ?>">
+                                ⚠ <?= $supportLabel ?>
                             </a>
                         </li>
                     </ul>

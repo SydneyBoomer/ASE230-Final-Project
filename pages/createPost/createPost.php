@@ -118,20 +118,16 @@
 
     <link rel="stylesheet" href="../../css/global.css">
     <link rel="stylesheet" href="../../css/navbar.css">
-    <link rel="stylesheet" href="createPost.css">
+    <link rel="stylesheet" href="createPost.css?v=2">
 </head>
 
 <body>
 
     <?php require_once __DIR__ . '/../../navbar.php'; ?>
 
-    <main class="container">
-
-        <h1>CREATE POST</h1>
-
-        <div class="create-post">
-
-            <h3>What's on your mind, <?= htmlspecialchars($user['username']) ?>?</h3>
+    <main class="create-post-page">
+        <section class="create-post" aria-labelledby="create-post-prompt">
+            <h2 id="create-post-prompt">What's on your mind, <?= htmlspecialchars($user['username']) ?>?</h2>
 
             <form method="post" enctype="multipart/form-data" class="create-post-form">
 
@@ -154,15 +150,13 @@
                 </div>
 
                 <?php if ($error !== ""): ?>
-                    <span><?= htmlspecialchars($error) ?></span>
+                    <p class="create-post-error" role="alert"><?= htmlspecialchars($error) ?></p>
                 <?php endif; ?>
 
                 <button type="submit" class="btn">Post</button>
 
             </form>
-
-        </div>
-
+        </section>
     </main>
 
     <script src="../../scripts/navbar.js"></script>

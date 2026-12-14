@@ -1,0 +1,198 @@
+.admin-page {
+    padding-top: 42px;
+    padding-bottom: 72px;
+}
+
+.admin-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 26px;
+}
+
+.admin-heading h1 {
+    margin-bottom: 10px;
+}
+
+.admin-heading > div > p:last-child,
+.admin-ticket-owner,
+.admin-ticket-date {
+    color: var(--color-text-light);
+}
+
+.admin-kicker {
+    margin-bottom: 8px;
+    color: var(--color-secondary);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.admin-ticket-count {
+    white-space: nowrap;
+}
+
+.admin-notice {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border: 1px solid var(--color-success);
+    border-radius: var(--radius-small);
+    background: var(--color-accent-light);
+}
+
+.admin-filters {
+    padding: 20px;
+    margin-bottom: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: var(--color-surface);
+}
+
+.admin-filter-form {
+    display: grid;
+    grid-template-columns: minmax(220px, 2fr) minmax(150px, 1fr) minmax(180px, 1.2fr) auto;
+    align-items: end;
+    gap: 16px;
+}
+
+.admin-filter-form .form-group {
+    margin: 0;
+}
+
+.admin-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 2px;
+}
+
+.admin-filter-actions a {
+    color: var(--color-secondary);
+    font-weight: 700;
+}
+
+.admin-ticket-list {
+    display: grid;
+    gap: 16px;
+}
+
+.admin-ticket,
+.admin-empty {
+    padding: 22px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-small);
+}
+
+.admin-ticket-heading {
+    margin-bottom: 10px;
+}
+
+.admin-ticket-heading h2 {
+    font-size: 1.45rem;
+}
+
+.admin-ticket-id {
+    margin-bottom: 5px;
+    color: var(--color-secondary);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.admin-ticket-owner {
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+}
+
+.admin-ticket-description {
+    margin-bottom: 14px;
+    overflow-wrap: anywhere;
+}
+
+.admin-ticket-date {
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border-light);
+    font-size: 0.85rem;
+}
+
+.admin-status-form {
+    display: grid;
+    grid-template-columns: auto minmax(150px, 220px) auto;
+    align-items: end;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.admin-status-form .form-label {
+    margin: 0;
+}
+
+.admin-status-form .btn {
+    white-space: nowrap;
+}
+
+.admin-empty h2 {
+    margin-bottom: 6px;
+}
+
+.admin-empty p {
+    color: var(--color-text-light);
+}
+
+.ticket-status {
+    display: inline-block;
+    flex: 0 0 auto;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.status-open {
+    background: #f7eedb;
+    color: var(--color-warning);
+}
+
+.status-in_progress {
+    background: var(--color-secondary-light);
+    color: var(--color-secondary);
+}
+
+.status-resolved {
+    background: #e4f1e9;
+    color: var(--color-success);
+}
+
+@media (max-width: 900px) {
+    .admin-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-heading h1 {
+        font-size: 2rem;
+    }
+
+    .admin-filter-form,
+    .admin-status-form {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-status-form .form-label {
+        margin-bottom: -8px;
+    }
+
+    .admin-ticket-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

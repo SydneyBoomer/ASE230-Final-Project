@@ -3,7 +3,7 @@
 // PHP Data Objects (PDO)  -  connects to database and web server
 $host = "127.0.0.1";
 $db = "bogr";
-$charset = "utf8";
+$charset = "utf8mb4";
 
 $dbUser = "root";
 $pwd = "";
