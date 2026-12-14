@@ -1,0 +1,223 @@
+
+/* =========================================================
+   BOGR NAVBAR
+   ========================================================= */
+
+.navbar-logo-image {
+    width: var(--logo-size);
+    height: var(--logo-size);
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.navbar {
+    height: var(--navbar-height);
+    width: calc(100% - 32px);
+    margin: 12px auto 0;
+    padding: 0 12px;
+
+    background: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    box-shadow: var(--shadow-small);
+
+    transition:
+        transform 0.3s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+
+    transform: translateY(0);
+}
+
+.navbar-inner {
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar.navbar-hidden {
+    transform: translateY(calc(-100% - 24px));
+}
+
+
+/* LEFT SIDE */
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar-logo-text {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+    white-space: nowrap;
+}
+
+
+/* PAGE LINKS */
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+}
+
+.navbar-links a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: var(--radius-small);
+    color: var(--color-text-light);
+    font-weight: 600;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.navbar-links a:hover {
+    color: var(--color-text);
+    background: var(--color-primary-light);
+}
+
+.navbar-links a.active {
+    color: var(--color-text);
+    background: rgba(255, 255, 255, 0.28);
+}
+
+
+/* RIGHT SIDE */
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+#theme-icon {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.login-icon {
+    display: inline-block;
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.login-text {
+    display: inline;
+}
+
+
+/* DARK MODE NAVBAR BUTTONS */
+
+.dark-mode .navbar-actions #theme-toggle,
+.dark-mode .navbar-actions button,
+.dark-mode .navbar-actions .btn,
+.dark-mode .navbar-actions a {
+    background: transparent;
+    color: var(--color-text-light);
+    border: 1px solid transparent;
+    box-shadow: none;
+}
+
+.dark-mode .navbar-actions #theme-toggle:hover,
+.dark-mode .navbar-actions button:hover,
+.dark-mode .navbar-actions .btn:hover,
+.dark-mode .navbar-actions a:hover {
+    background: #49364D;
+    color: #FFFFFF;
+    border-color: #8B6F91;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+}
+
+.dark-mode .navbar-actions #theme-toggle:focus-visible,
+.dark-mode .navbar-actions button:focus-visible,
+.dark-mode .navbar-actions a:focus-visible {
+    outline: 3px solid #FAF7F2;
+    outline-offset: 3px;
+}
+
+
+/* RESPONSIVE NAVBAR */
+
+@media (max-width: 810px) {
+
+    .navbar {
+        width: calc(100% - 20px);
+        margin: 10px auto 0;
+        top: 10px;
+        height: 56px;
+        padding: 0 10px;
+    }
+
+    .navbar-inner {
+        width: 100%;
+    }
+
+    .navbar-left {
+        gap: 8px;
+    }
+
+    .navbar-logo-image {
+        width: 34px;
+        height: 34px;
+    }
+
+    .navbar-logo-text {
+        font-size: 1.25rem;
+    }
+
+    .navbar-links {
+        gap: 1px;
+    }
+
+    .navbar-links a {
+        padding: 6px 7px;
+        font-size: 0.9rem;
+    }
+
+    .navbar-actions {
+        gap: 6px;
+    }
+
+    #theme-text,
+    .login-text {
+        display: none;
+    }
+
+    #theme-toggle,
+    .navbar-actions .btn {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #theme-icon,
+    .login-icon {
+        font-size: 1.1rem;
+    }
+}

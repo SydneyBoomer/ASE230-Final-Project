@@ -1,7 +1,7 @@
 <?php
 
-require_once "helper.php";
-require_once __DIR__ . '/profileLogic/auth.php';
+require_once __DIR__ . '/../../authorization/helper.php';
+require_once __DIR__ . '/../../authorization/auth.php';
 
 // Check if the user is logged in
 requireLogin();
@@ -36,18 +36,20 @@ $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="../../images/favicon.ico">
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bogr - Profile</title>
 
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../../css/global.css">
+    <link rel="stylesheet" href="../../css/navbar.css">
+    <link rel="stylesheet" href="profile.css">
 </head>
 
 <body>
 
-    <?php include 'navbar.php'; ?>
+    <?php require_once __DIR__ . '/../../navbar.php'; ?>
 
     <main class="container">
 
@@ -77,7 +79,7 @@ $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                             <?php if (!empty($post['image_path'])): ?>
                                 <img
-                                    src="<?= htmlspecialchars($post['image_path']) ?>"
+                                    src="../../<?= htmlspecialchars($post['image_path']) ?>"
                                     alt="Post image"
                                     class="profile-post-image"
                                 >
@@ -112,7 +114,7 @@ $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     </main>
 
-    <script src="scripts/navbar.js"></script>
+    <script src="../../scripts/navbar.js"></script>
 
 </body>
 </html>

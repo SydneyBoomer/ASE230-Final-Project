@@ -45,7 +45,7 @@ function requireLogin(): void
     if (!isLoggedIn()) {
         $_SESSION['intended_url'] = $_SERVER['REQUEST_URI'];
 
-        header('Location: login.php');
+        header('Location: ../login/login.php');
         exit;
     }
 }

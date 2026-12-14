@@ -1,8 +1,9 @@
 <?php
 
-    require_once "helper.php";
-    require_once __DIR__ . '/profileLogic/auth.php';
+    require_once __DIR__ . '/../../authorization/helper.php';
+    require_once __DIR__ . '/../../authorization/auth.php';
 
+    
     // Check if the user is logged in
     requireLogin();
 
@@ -60,7 +61,7 @@
                             // Create a unique image filename
                             $fileName = bin2hex(random_bytes(16)) . "." . $allowedTypes[$mimeType];
 
-                            $uploadDirectory = __DIR__ . "/uploads/posts/";
+                            $uploadDirectory = __DIR__ . "/../../uploads/posts/";
 
                             // Make sure the upload folder exists
                             if (!is_dir($uploadDirectory)) {
@@ -99,7 +100,7 @@
                 ]);
 
                 // Return user to their feed after creating the post
-                header("Location: feed.php");
+                header("Location: ../feed/feed.php");
                 exit;
             }
         }
@@ -111,16 +112,18 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="../../images/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bogr - Create Post</title>
 
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../../css/global.css">
+    <link rel="stylesheet" href="../../css/navbar.css">
+    <link rel="stylesheet" href="createPost.css">
 </head>
 
 <body>
 
-    <?php include 'navbar.php'; ?>
+    <?php require_once __DIR__ . '/../../navbar.php'; ?>
 
     <main class="container">
 
@@ -162,7 +165,7 @@
 
     </main>
 
-    <script src="scripts/navbar.js"></script>
+    <script src="../../scripts/navbar.js"></script>
 
 </body>
 </html>

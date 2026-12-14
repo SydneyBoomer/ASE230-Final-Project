@@ -4,7 +4,8 @@
         username
     */
 
-    require_once "helper.php";
+    require_once __DIR__ . '/../../authorization/helper.php';
+
 
     $user_id = "";
     $username = "";
@@ -36,7 +37,7 @@
             // recreate the authenticated user session
             session_regenerate_id(true);
 
-            header("Location: feed.php");
+            header("Location: ../feed/feed.php");
             exit;
         }*/
         
@@ -54,12 +55,12 @@
 
          if ($error === "") {          
             if (addUser($username, $email, $password)){
-                header('Location: login.php');
+                header('Location: ../login/login.php');
                 exit;
             }
             else{
                 echo "Account already exists for this email.";
-                header('Location: login.php');
+                header('Location: ../login/login.php');
                 exit;
             }
          }
@@ -72,16 +73,18 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="../../images/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bogr</title>
 
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../../css/global.css">
+    <link rel="stylesheet" href="../../css/navbar.css">
+    <link rel="stylesheet" href="createAccount.css">
 </head>
 
 <body>
 
-    <?php include 'navbar.php'; ?>
+    <?php require_once __DIR__ . '/../../navbar.php'; ?>
 
     <main class="container">
         
@@ -126,7 +129,7 @@
         </div>
     </main>
 
-    <script src="scripts/navbar.js"></script>
+    <script src="../../scripts/navbar.js"></script>
 
 </body>
 </html>

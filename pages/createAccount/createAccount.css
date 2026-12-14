@@ -1,0 +1,54 @@
+
+/* =========================================================
+   AUTHENTICATION PAGES
+   Login and Create Account
+   ========================================================= */
+
+.auth-page {
+    min-height: calc(100vh - var(--navbar-height));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    background: var(--color-background);
+}
+
+.auth-panel {
+    width: min(100%, 470px);
+    padding: 32px 28px;
+    background: var(--color-secondary);
+    color: #FAF7F2;
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-medium);
+}
+
+.auth-panel h1,
+.auth-panel h2,
+.auth-panel p,
+.auth-panel .form-label {
+    color: #FAF7F2;
+}
+
+.auth-panel .form-input,
+.auth-panel .form-select,
+.auth-panel .form-textarea {
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid transparent;
+    border-radius: 999px;
+}
+
+.auth-panel .btn-primary {
+    background: var(--color-primary);
+    color: #FAF7F2;
+}
+
+.auth-panel .btn-primary:hover {
+    background: var(--color-primary-dark);
+}
+
+@media (max-width: 705px) {
+    .auth-panel {
+        padding: 26px 20px;
+    }
+}

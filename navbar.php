@@ -1,7 +1,7 @@
 <?php
 
-require_once "helper.php";
-require_once __DIR__ . '/profileLogic/auth.php';
+require_once __DIR__ . '/authorization/helper.php';
+require_once __DIR__ . '/authorization/auth.php';
 
 ?>
 
@@ -13,7 +13,7 @@ require_once __DIR__ . '/profileLogic/auth.php';
         <div class="navbar-left">
 
             <img
-                src="images/logo.png"
+                src="../../images/logo.png"
                 alt="Bogr logo"
                 class="navbar-logo-image"
             >
@@ -29,34 +29,42 @@ require_once __DIR__ . '/profileLogic/auth.php';
 
                     <ul class="navbar-links">
                         <?php
-                        $feedPage = isLoggedIn() ? 'feed.php' : 'index.php';
+                        $feedPage = isLoggedIn() ? '../feed/feed.php' : '../home/index.php';
+                        $supportPage = isLoggedIn() && currentUser()['role'] === 'admin' ? '../admin/admin.php' : '../support/support.php';
                         ?>
 
                         <li>
                             <a href="<?= $feedPage ?>"
-                            class="<?= $currentPage === $feedPage ? 'active' : '' ?>">
+                            class="<?= $currentPage === basename($feedPage) ? 'active' : '' ?>">
                                 Bog Feed
                             </a>
                         </li>
 
                         <li>
-                            <a href="createPost.php"
+                            <a href="../createPost/createPost.php"
                             class="<?= $currentPage === 'createPost.php' ? 'active' : '' ?>">
                                 Bog Submission
                             </a>
                         </li>
 
                         <li>
-                            <a href="profile.php"
+                            <a href="../profile/profile.php"
                             class="<?= $currentPage === 'profile.php' ? 'active' : '' ?>">
                                 Your Bog
                             </a>
                         </li>
 
                         <li>
-                            <a href="friends.php"
+                            <a href="../friends/friends.php"
                             class="<?= $currentPage === 'friends.php' ? 'active' : '' ?>">
                                 Grow Bog
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="<?= $reportPage ?>"
+                            class="<?= $currentPage === basename($reportPage) ? 'active' : '' ?>">
+                                ⚠ Support
                             </a>
                         </li>
                     </ul>
@@ -75,14 +83,14 @@ require_once __DIR__ . '/profileLogic/auth.php';
 
             <?php if (isLoggedIn()): ?>
 
-                <a href="logout.php" class="btn btn-accent">
+                <a href="../logout/logout.php" class="btn btn-accent">
                     <span class="login-icon">⇥</span>
                     <span class="login-text">Bog-Out</span>
                 </a>
 
             <?php else: ?>
 
-                <a href="login.php" class="btn btn-accent">
+                <a href="../login/login.php" class="btn btn-accent">
                     <span class="login-icon">⇥</span>
                     <span class="login-text">Bog-In</span>
                 </a>
