@@ -12,7 +12,7 @@ Bogr is a small Tumblr-inspired social blogging application built as the ASE 230
 - User registration, password hashing, login, logout, and session-based access control.
 - Public welcome page and authenticated-user pages.
 - Create text posts with an optional image upload. Uploads are size-limited and checked by MIME type.
-- A user profile that displays the signed-in user's posts.
+- A user profile that displays the signed-in user's posts and lets them delete their own posts along with associated likes.
 - Search for users, send friend requests, accept or reject incoming requests, and remove friends.
 - Support request form with Tumblr-related categories and server-side validation.
 - User support-request history and status display.

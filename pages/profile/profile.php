@@ -11,6 +11,57 @@ $user = currentUser();
 
 // Connect to database
 $conn = connectDB();
+$csrfToken = $_SESSION['csrf_token'] ??= bin2hex(random_bytes(32));
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $postedToken = $_POST['csrf_token'] ?? '';
+    if (!is_string($postedToken) || !hash_equals($csrfToken, $postedToken)) {
+        http_response_code(403);
+        exit('Invalid request token.');
+    }
+
+    $postedPostId = $_POST['post_id'] ?? null;
+    $postId = is_scalar($postedPostId)
+        ? filter_var($postedPostId, FILTER_VALIDATE_INT)
+        : false;
+
+    if ($postId === false || $postId === null || $postId < 1) {
+        http_response_code(400);
+        exit('Invalid post ID.');
+    }
+
+    $conn->beginTransaction();
+
+    $stmt = $conn->prepare(
+        'SELECT post_id FROM posts WHERE post_id = ? AND user_id = ? FOR UPDATE'
+    );
+    $stmt->execute([$postId, $user['id']]);
+
+    if (!$stmt->fetchColumn()) {
+        $conn->rollBack();
+        http_response_code(404);
+        exit('Post not found.');
+    }
+
+    $stmt = $conn->prepare('DELETE FROM likes WHERE post_id = ?');
+    $stmt->execute([$postId]);
+
+    $stmt = $conn->prepare('DELETE FROM posts WHERE post_id = ? AND user_id = ?');
+    $stmt->execute([$postId, $user['id']]);
+
+    if ($stmt->rowCount() !== 1) {
+        $conn->rollBack();
+        http_response_code(404);
+        exit('Post not found.');
+    }
+
+    $conn->commit();
+    setFlash('Your post and its likes were deleted.');
+    header('Location: profile.php');
+    exit;
+}
+
+$message = getFlash();
 
 // Get all posts created by the logged-in user, including their like counts
 $query = "SELECT 
@@ -44,7 +95,7 @@ $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <link rel="stylesheet" href="../../css/global.css">
     <link rel="stylesheet" href="../../css/navbar.css">
-    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="profile.css?v=2">
 </head>
 
 <body>
@@ -56,6 +107,12 @@ $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <h1>Welcome, <?= htmlspecialchars($user['username']) ?></h1>
 
         <h2>My Posts</h2>
+
+        <?php if ($message): ?>
+            <p class="profile-notice" role="status">
+                <?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?>
+            </p>
+        <?php endif; ?>
 
         <div class="profile-posts">
 
@@ -95,6 +152,19 @@ $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                     ♥ <?= $post['like_count'] ?>
                                     <?= $post['like_count'] == 1 ? 'Like' : 'Likes' ?>
                                 </span>
+
+                                <form
+                                    method="post"
+                                    action="profile.php"
+                                    class="delete-post-form"
+                                    onsubmit="return confirm('Delete this post and its likes? This cannot be undone.');"
+                                >
+                                    <input type="hidden" name="post_id" value="<?= (int)$post['post_id'] ?>">
+                                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                                    <button class="btn btn-danger delete-post-button" type="submit">
+                                        Delete post
+                                    </button>
+                                </form>
 
                             </div>
 

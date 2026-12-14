@@ -57,10 +57,12 @@ $query = "SELECT
         p.content,
         p.image_path,
         p.created_at,
+        u.username,
         (SELECT COUNT(*)
             FROM likes l
             WHERE l.post_id = p.post_id) AS like_count
         FROM posts p
+        JOIN users u ON u.user_id = p.user_id
         WHERE p.user_id IN (
             SELECT receiver_id FROM friendships
             WHERE requester_id = ? AND status = 'accepted'
@@ -88,7 +90,7 @@ $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <link rel="icon" type="image/x-icon" href="../../images/favicon.ico">
     <link rel="stylesheet" href="../../css/global.css">
     <link rel="stylesheet" href="../../css/navbar.css">
-    <link rel="stylesheet" href="feed.css">
+    <link rel="stylesheet" href="feed.css?v=2">
 </head>
 
 <body>
@@ -105,6 +107,17 @@ $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <?php foreach ($posts as $post): ?>
 
                     <div class="post feed-post">
+
+                        <div class="post-header">
+                            <div>
+                                <span class="post-user">
+                                    <?= htmlspecialchars($post['username'], ENT_QUOTES, 'UTF-8') ?>
+                                </span>
+                                <span class="post-date">
+                                    <?= date("M j, Y g:i A", strtotime($post['created_at'])) ?>
+                                </span>
+                            </div>
+                        </div>
 
                         <div class="post-content">
 
@@ -127,11 +140,6 @@ $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             <?php endif; ?>
 
                             <div class="post-meta">
-
-                                <span>
-                                    <?= date("M j, Y g:i A", strtotime($post['created_at'])) ?>
-                                </span>
-
                                 <span class="post-likes">
                                     <form method="post" class="post-likes">
                                         <input type="hidden" name="post_id" value="<?= $post['post_id'] ?>">

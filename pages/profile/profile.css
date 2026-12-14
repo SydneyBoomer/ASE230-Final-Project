@@ -39,3 +39,38 @@
     font-weight: 600;
     color: var(--color-primary-dark);
 }
+
+.profile-notice {
+    max-width: 800px;
+    margin: 18px auto;
+    padding: 12px 16px;
+    border: 1px solid var(--color-success);
+    border-radius: var(--radius-small);
+    background: var(--color-accent-light);
+}
+
+.delete-post-form {
+    margin-left: auto;
+}
+
+.delete-post-button {
+    padding: 7px 12px;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 520px) {
+    .post-meta {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .delete-post-form {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .delete-post-button {
+        width: 100%;
+    }
+}
