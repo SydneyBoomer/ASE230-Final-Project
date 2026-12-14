@@ -25,7 +25,6 @@ Bogr is a small Tumblr-inspired social blogging application built as the ASE 230
 - PHP 8.2 or newer, with PDO MySQL (`pdo_mysql`) and Fileinfo (`fileinfo`) enabled.
 - MySQL or MariaDB. The project was developed with MariaDB 10.4.
 - A modern web browser.
-- No Composer, Node.js, or external PHP packages are required.
 
 ## Installation and Configuration
 
