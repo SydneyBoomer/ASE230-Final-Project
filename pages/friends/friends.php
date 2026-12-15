@@ -227,7 +227,7 @@ $friends = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <main class="container">
 
         <h1>Find Friends</h1>
-        <h3>Search for Friends to Grow Your Bog</h3>
+        <h4>Search for Friends to Grow Your Bog</h4>
 
         <?php if ($message): ?>
             <p class="friend-message">

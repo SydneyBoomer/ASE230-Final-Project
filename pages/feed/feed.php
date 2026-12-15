@@ -99,7 +99,7 @@ $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <main class="container">
         <h1>Your Feed</h1>
-        <h3>Step into your friends' Bogs</h3>
+        <h4>Step into your friends' Bogs</h4>
 
         <div class="feed-posts">
 

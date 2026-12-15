@@ -144,6 +144,14 @@ h2 {
 
 h3 {
     font-size: 1.4rem;
+    /* color: var(--color-text-light); */
+    /* color variable is attempting to soften subheaders */
+}
+
+h4 {
+    font-size: 1.3rem;
+    color: var(--color-text-light);
+    /* color variable is attempting to soften subheaders */
 }
 
 p {

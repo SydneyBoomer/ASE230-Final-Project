@@ -37,6 +37,7 @@ $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <main class="container">
         <h1>Welcome to Bogr</h1>
+        <h4>This is what your Bog could look like...</h4>
 
         <div class="feed-posts">
 
