@@ -106,7 +106,7 @@ $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         <h1>Welcome, <?= htmlspecialchars($user['username']) ?></h1>
 
-        <h2>My Posts</h2>
+        <h3>My Posts</h3>
 
         <?php if ($message): ?>
             <p class="profile-notice" role="status">

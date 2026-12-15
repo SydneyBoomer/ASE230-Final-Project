@@ -125,9 +125,12 @@
 
     <?php require_once __DIR__ . '/../../navbar.php'; ?>
 
+    
     <main class="create-post-page">
+        
         <section class="create-post" aria-labelledby="create-post-prompt">
-            <h2 id="create-post-prompt">What's on your mind, <?= htmlspecialchars($user['username']) ?>?</h2>
+            <h1 id="create-post-prompt">What's on your mind, <?= htmlspecialchars($user['username']) ?>?</h2><br>
+            <h3>Craft a new Post for your Bog</h3><br>
 
             <form method="post" enctype="multipart/form-data" class="create-post-form">
 
