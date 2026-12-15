@@ -30,28 +30,6 @@
             $error = $error . "Password is required.";
         }
 
-        // start verifying passwrd
-        /*$userVerified = verifyPassword($password);
-
-        if ($userVerified) {
-            // recreate the authenticated user session
-            session_regenerate_id(true);
-
-            header("Location: ../feed/feed.php");
-            exit;
-        }*/
-        
-        /*
-         *Create an array variable to send the chosen information to the database
-         will be included in helper.php
-         $newUser = [
-            'email' => $email,
-            'username' => $username,
-            'password' => $password
-         ];
-
-         addUser($username, $email, $password);
-         */
 
          if ($error === "") {          
             if (addUser($username, $email, $password)){
@@ -82,26 +60,52 @@
     <link rel="stylesheet" href="createAccount.css">
 </head>
 
-<body>
+<body class="createAccount-body">
 
     <?php require_once __DIR__ . '/../../navbar.php'; ?>
 
-    <main class="container">
-        
-        <h1>Create Account</h1>
-        <div class="login">
-            <form method="post">
-                <div>
-                    <label>Email:</label>
-                    <input type="email" name="email" required>
+    <main class="createAccount-page">
+    
+        <section class="createAccount-card" aria-labelledby="createAccount-title">
+            <header class="createAccount-brand">
+                <img class="createAccount-logo" src="../../images/logo.png" alt="Bogr logo">
+                <h1 id="createAccount-title">Create Account</h1>
+            </header>
+
+            <form method="post" class="createAccount-form">
+                <div class="createAccount-field">
+                    <label class="visually-hidden" for="email">Email:</label>
+                    <input 
+                        class="createAccount-input"
+                        type="email" 
+                        name="email"
+                        placeholder="Email Address"
+                        value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>"
+                        required
+                    >
                 </div>
-                <div>
-                    <label>Username:</label>
-                    <input type="text" name="username" required>
+
+                <div class="createAccount-field">
+                    <label class="visually-hidden" for="username">Username:</label>
+                    <input 
+                        class="createAccount-input"
+                        type="text"
+                        name="username" 
+                        placeholder="Username"
+                        value="<?= htmlspecialchars($username, ENT_QUOTES, 'UTF-8') ?>"
+                        required
+                    >
                 </div>
-                <div>
-                    <label>Password:</label>
-                    <input type="password" name="password" required>
+
+                <div class="createAccount-field">
+                    <label class="visually-hidden" for="password">Password:</label>
+                    <input 
+                        class="createAccount-input"
+                        type="password" 
+                        name="password" 
+                        placeholder="Password"
+                        required
+                    >
                 </div>
 
                 <?php if ($error !== ""): ?>
@@ -122,11 +126,11 @@
                     </span><br>
                 <?php endif; ?>
 
-                <button type="submit">Create</button>
+                <button class="btn createAccount-submit" type="submit">Create</button>
 
             
             </form>
-        </div>
+        </section>
     </main>
 
     <script src="../../scripts/navbar.js"></script>
