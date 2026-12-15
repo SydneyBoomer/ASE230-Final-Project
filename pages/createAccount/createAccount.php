@@ -127,8 +127,11 @@
                 <?php endif; ?>
 
                 <button class="btn createAccount-submit" type="submit">Create</button>
-
-            
+                
+                <p class="createAccount-register">
+                    Already Have an Account?
+                    <a href="../login/login.php">Login</a>
+                </p>
             </form>
         </section>
     </main>
